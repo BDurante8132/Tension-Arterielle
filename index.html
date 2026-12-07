@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma tension</title><meta name="theme-color" content="#0b6aa8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma tension">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f6fa;--card:#fff;--tx:#12263a;--mut:#5f7388;--bd:#e0e8f0;--pr:#0b6aa8;--pr2:#0f8fb5;--ac:#d64545;--ac2:#0b6aa8;--ok:#1f9d63;--wn:#d98a00;--bad:#d64545;--sh:0 1px 2px rgba(16,40,64,.06),0 8px 24px rgba(16,40,64,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1620;--card:#172230;--tx:#e8eef5;--mut:#94a7ba;--bd:#26364a;--pr:#2b86cc;--pr2:#23a6bd;--ac:#ef6a6a;--ac2:#5db0f0;--ok:#4cc88a;--wn:#f0b040;--bad:#ef6a6a;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1620;--card:#172230;--tx:#e8eef5;--mut:#94a7ba;--bd:#26364a;--pr:#2b86cc;--pr2:#23a6bd;--ac:#ef6a6a;--ac2:#5db0f0;--ok:#4cc88a;--wn:#f0b040;--bad:#ef6a6a;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.hd{display:flex;align-items:center;gap:12px;margin:2px 2px 16px}
+.hd .lg{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--pr),var(--pr2));display:grid;place-items:center;box-shadow:var(--sh)}
+.hd h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.hd p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+h2.st{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:4px 4px 10px;font-weight:700}
+h2.ct{font-size:15px;margin:0 0 10px;font-weight:700}
+button{font:inherit;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(16,40,64,.08)}
+nav.top{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px;margin-bottom:14px;border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border:0;background:none;color:var(--mut);font-size:11px;font-weight:600;border-radius:10px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--pr);background:color-mix(in srgb,var(--pr) 12%,transparent)}
+nav.top button.on{color:#fff;background:var(--pr)}
+.seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px}
+.seg button{flex:1;white-space:nowrap;padding:8px 2px;border:0;background:none;color:var(--mut);border-radius:9px;font-weight:600;font-size:13px}
+.seg button.on{background:var(--pr);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.clock{text-align:center;color:#fff;border:0;background:linear-gradient(135deg,var(--pr),var(--pr2))}
+.clock .d{font-size:14px;opacity:.9;text-transform:capitalize}
+.clock .t{font-size:40px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.clock .small{color:rgba(255,255,255,.8)}
+.row{display:grid;grid-template-columns:68px 1fr 1fr 1fr;gap:6px;align-items:center;margin:8px 0}
+.row span{color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap}
+.lab{display:grid;grid-template-columns:68px 1fr 1fr 1fr;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:center}
+input{width:100%;min-width:0;padding:12px 2px;font-size:18px;font-weight:600;text-align:center;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums;outline:0;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--mut);font-weight:400;font-size:12px}
+input:focus{border-color:var(--pr);box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 20%,transparent);background:var(--card)}
+.avg{text-align:center;margin:16px 0 10px;padding:14px 10px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);font-size:26px;color:var(--mut)}
+.avg .lbl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.avg .val{display:block;font-size:42px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--lv,var(--tx))}
+.avg .val i{font-style:normal;font-weight:400;color:var(--mut);margin:0 5px}
+.avg .val small{font-size:14px;font-weight:500;color:var(--mut)}
+.avg .pul{display:inline-block;margin-top:8px;padding:3px 14px;border-radius:99px;font-size:15px;font-weight:700;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac)}
+.cm{padding:11px 13px;border-radius:12px;border-left:5px solid var(--lv,var(--mut));background:color-mix(in srgb,var(--lv,var(--mut)) 10%,var(--card));font-size:14px;line-height:1.45}
+.big{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;font-weight:700;margin-top:10px;box-shadow:0 4px 12px color-mix(in srgb,var(--pr) 35%,transparent)}
+.big:active{transform:translateY(1px)}
+.big.sec,.sec{background:transparent;color:var(--tx);border:1.5px solid var(--bd);box-shadow:none}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--bd)}
+th{color:var(--mut);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+.small{font-size:12px;color:var(--mut)}
+.del{border:0;background:none;color:var(--bad);padding:4px 8px;font-size:13px}
+.msg{font-size:15px;font-weight:600;color:var(--wn);min-height:20px;margin-top:10px;text-align:center}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.hid{display:none}
+svg{max-width:100%;height:auto}
+@media print{nav,.noprint,.big{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;box-shadow:none}.v{display:block!important}}
+.ph{display:none;font-weight:700;margin:0 0 12px}
+@media print{.v.hid{display:none!important}body.rep .v{display:none!important}body.rep #v-histo,body.rep #v-recap,body.rep #v-graph{display:block!important}body.rep .ph{display:block}}
+</style></head><body><main>
+<header class="hd"><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z" fill="rgba(255,255,255,.15)"/><path d="M5 12h3l1.5-3 3 6 1.5-3H19"/></svg></div><div><h1>Suivi de ma tension</h1><p>Carnet d’auto-mesure · tension artérielle et pouls</p></div></header><div class="ph" id="rh"></div>
+<nav class="noprint" id="nav"></nav>
+
+<section class="v" id="v-mesure">
+ <div class="card clock"><div class="d" id="dd"></div><div class="t" id="tt"></div><div class="small" id="ts">Heure de la prise : suit l’horloge jusqu’à la première saisie</div></div>
+ <div class="card">
+  <h2 class="ct">Saisie des mesures</h2><p class="small" style="margin:-4px 0 10px">De 1 à 3 mesures : la moyenne porte sur celles que vous saisissez.</p><div class="lab"><span></span><span>Systolique (haut)</span><span>Diastolique (bas)</span><span>Pouls (bpm)</span></div>
+  <div class="row"><span>Mesure 1</span><input id="s0" inputmode="numeric" placeholder="mmHg"><input id="d0" inputmode="numeric" placeholder="mmHg"><input id="p0" inputmode="numeric" placeholder="bpm"></div>
+  <div class="row"><span>Mesure 2</span><input id="s1" inputmode="numeric" placeholder="mmHg"><input id="d1" inputmode="numeric" placeholder="mmHg"><input id="p1" inputmode="numeric" placeholder="bpm"></div>
+  <div class="row"><span>Mesure 3</span><input id="s2" inputmode="numeric" placeholder="mmHg"><input id="d2" inputmode="numeric" placeholder="mmHg"><input id="p2" inputmode="numeric" placeholder="bpm"></div>
+  <div class="avg" id="avg">–</div>
+  <div class="cm" id="cm">Saisissez au moins une mesure pour obtenir la moyenne et un commentaire.</div>
+  <div class="cm" id="pc" style="margin-top:8px;display:none"></div>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="big" id="save">Enregistrer cette prise</button>
+  <button class="big sec" id="reset">Effacer la saisie</button>
+ </div>
+ <p class="small">Conseil : mesures au repos, assis depuis 5 minutes, à 1 minute d’intervalle. Cette appli est une aide au suivi et ne remplace pas l’avis de votre médecin.</p>
+</section>
+
+<section class="v hid" id="v-histo"><h2 class="st">Historique des mesures</h2><div class="card sc" id="histo"></div><div class="card noprint" id="clr"></div></section>
+
+<section class="v hid" id="v-recap"><h2 class="st">Récapitulatif</h2>
+ <div class="seg noprint" id="seg"></div>
+ <div class="card sc" id="recap"></div>
+</section>
+
+<section class="v hid" id="v-graph"><h2 class="st">Évolution des mesures</h2><div class="seg noprint" id="gsel"></div><div class="seg noprint" id="gper"></div><div class="noprint" id="gdemo" style="margin:0 0 12px"></div><div class="card" id="graph"></div></section>
+
+<section class="v hid" id="v-export"><h2 class="st">Export des données</h2>
+ <div class="card">
+  <p>Exportez toutes vos mesures au format CSV (séparateur « ; », ouverture directe dans Excel ou LibreOffice).</p>
+  <button class="big" id="csv">Télécharger le CSV</button><button class="big sec hid" id="share">Partager / envoyer le CSV</button><button class="big sec" id="pdf">Rapport imprimable / PDF</button>
+  <p class="small">Le rapport PDF regroupe historique, récapitulatif et graphique : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p>
+  <div class="msg" id="msg2"></div></div><div class="card"><h2 class="ct">Synchronisation Google Drive</h2>
+  <p class="small">Sauvegarde et synchronise vos mesures entre vos appareils dans un fichier caché de votre Google Drive, accessible uniquement par cette application. L’identifiant client Google s’obtient en suivant le fichier LISEZMOI.</p>
+  <input id="gcid" placeholder="Identifiant client Google (….apps.googleusercontent.com)" autocomplete="off" style="font-size:13px;text-align:left;padding:11px;margin-top:8px">
+  <button class="big" id="gsync">Se connecter et synchroniser</button>
+  <div class="msg" id="gmsg"></div>
+ </div>
+</section>
+</main>
+<script>
+const K="tension.v1";
+let data=[];try{data=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+let dels=[];try{dels=JSON.parse(localStorage.getItem("tension.del.v1")||"[]")}catch(e){}
+const persist=()=>{try{localStorage.setItem(K,JSON.stringify(data));localStorage.setItem("tension.del.v1",JSON.stringify(dels));return true}catch(e){return false}};
+const $=i=>document.getElementById(i);
+let t0=null,per="jour",tab="mesure";
+const pad=n=>String(n).padStart(2,"0");
+const fd=d=>d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const fds=d=>d.toLocaleDateString("fr-FR");
+const ft=d=>d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function cls(s,d){
+ if(s>=180||d>=110)return["bad","Tension très élevée (HTA grade 3). Contactez rapidement un médecin. En cas de maux de tête intenses, douleur thoracique, gêne respiratoire ou trouble de la vue, appelez le 15."];
+ if(s>=160||d>=100)return["bad","Hypertension de grade 2. Prenez un avis médical rapidement."];
+ if(s>=140||d>=90)return["bad","Hypertension de grade 1. À signaler à votre médecin ; confirmez par des mesures répétées."];
+ if(s<90||d<60)return["wn","Tension basse. Si vous avez des vertiges ou des malaises, parlez-en à votre médecin."];
+ if(s>=130||d>=85)return["wn","Tension normale haute. Surveillez-la et en parler à votre médecin lors de la prochaine consultation."];
+ if(s>=120||d>=80)return["ok","Tension normale."];
+ return["ok","Tension optimale."];
+}
+const col=c=>"var(--"+c+")";
+function tick(){const n=t0||new Date();$("dd").textContent=fd(n);$("tt").textContent=ft(n);if(t0)$("ts").textContent="Heure de la prise figée à la première saisie"}
+setInterval(tick,1000);tick();
+function vals(){const num=v=>parseFloat(String(v).replace(",",".")),m=[];for(let i=0;i<3;i++){m.push([num($("s"+i).value),num($("d"+i).value),num($("p"+i).value)])}
+ const f=m.filter(x=>!isNaN(x[0])&&!isNaN(x[1]));if(f.length&&f.every(([s,d])=>s>0&&s<=30&&d>0&&d<=20))f.forEach(x=>{x[0]=Math.round(x[0]*10);x[1]=Math.round(x[1]*10)});
+ m.forEach(x=>{x[0]=Math.round(x[0]);x[1]=Math.round(x[1]);x[2]=Math.round(x[2])});return m}
+function chk(m){let c=0;for(let i=0;i<3;i++){const[s,d,p]=m[i],n="Mesure "+(i+1)+" : ";if(isNaN(s)&&isNaN(d)&&isNaN(p))continue;c++;
+ if(isNaN(s)||isNaN(d))return n+"systolique ou diastolique manquante ou illisible (chiffres uniquement).";
+ if(s<50||s>300)return n+"systolique de "+s+" hors plage (50 à 300 mmHg).";
+ if(d<30||d>200)return n+"diastolique de "+d+" hors plage (30 à 200 mmHg).";
+ if(s<=d)return n+"la systolique ("+s+") doit être supérieure à la diastolique ("+d+") ; les deux valeurs sont-elles inversées ?";
+ if(!isNaN(p)&&(p<30||p>250))return n+"pouls de "+p+" hors plage (30 à 250 bpm)."}
+ return c?"":"Saisissez au moins une mesure (systolique et diastolique)."}
+function ok(m){return !chk(m)}
+const used=m=>m.filter(x=>!isNaN(x[0])&&!isNaN(x[1]));
+const cell=x=>x?"<td>"+x[0]+"/"+x[1]+(Number.isFinite(x[2])?"<br><span class=small>♥ "+x[2]+"</span>":"")+"</td>":"<td class=small>–</td>";
+const pm=m=>{const a=m.map(x=>x[2]).filter(Number.isFinite);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
+function pcls(p){
+ if(p>120)return["bad","Pouls très rapide au repos. Si cela s’accompagne de palpitations, de malaise, d’essoufflement ou de douleur thoracique, appelez le 15 ; sinon, prenez rapidement un avis médical."];
+ if(p>100)return["wn","Pouls rapide au repos (tachycardie). Refaites la mesure après quelques minutes de repos et signalez-le à votre médecin s’il persiste."];
+ if(p<40)return["bad","Pouls très lent. Prenez un avis médical, surtout en cas de vertiges ou de malaise."];
+ if(p<50)return["wn","Pouls lent (bradycardie). Souvent sans gravité chez une personne sportive ; parlez-en à votre médecin si vous avez des vertiges ou de la fatigue."];
+ if(p<60)return["ok","Pouls plutôt lent mais acceptable au repos."];
+ return["ok","Pouls normal au repos (60 à 100 bpm)."];
+}
+function upd(){
+ if(!t0&&[...document.querySelectorAll("#v-mesure input")].some(i=>i.value)){t0=new Date();tick()}
+ const m=used(vals()),full=m.length>0;
+ if(!full){$("avg").textContent="–";$("cm").textContent="Saisissez au moins une mesure pour obtenir la moyenne et un commentaire.";$("cm").style.setProperty("--lv","var(--mut)");$("avg").style.setProperty("--lv","var(--mut)");$("pc").style.display="none";return}
+ const s=Math.round(m.reduce((a,x)=>a+x[0],0)/m.length),d=Math.round(m.reduce((a,x)=>a+x[1],0)/m.length),c=cls(s,d);
+ $("avg").innerHTML='<span class="lbl">'+(m.length>1?"Moyenne des "+m.length+" mesures":"Mesure unique")+'</span><span class="val">'+s+'<i>/</i>'+d+'<small> mmHg</small></span>'+(pm(m)!==null?'<span class="pul">♥ '+pm(m)+' bpm</span>':"");$("cm").textContent=c[1];$("cm").style.setProperty("--lv",col(c[0]));$("avg").style.setProperty("--lv",col(c[0]));
+ const pp=pm(m);if(pp===null)$("pc").style.display="none";else{const q=pcls(pp);$("pc").style.display="";$("pc").textContent="♥ Pouls : "+q[1];$("pc").style.setProperty("--lv",col(q[0]))}
+}
+document.querySelectorAll("#v-mesure input").forEach(i=>i.addEventListener("input",upd));
+$("reset").onclick=()=>{document.querySelectorAll("#v-mesure input").forEach(i=>i.value="");t0=null;$("msg").textContent="";upd();tick()};
+$("save").onclick=()=>{
+ const mm=vals(),m=used(mm);
+ if(!ok(mm)){const g=$("msg");g.className="msg err";g.textContent=chk(mm);g.scrollIntoView({block:"center"});return}
+ const s=Math.round(m.reduce((a,x)=>a+x[0],0)/m.length),d=Math.round(m.reduce((a,x)=>a+x[1],0)/m.length);
+ data.push({t:(t0||new Date()).toISOString(),m:m.map(x=>[x[0],x[1],isNaN(x[2])?null:x[2]]),s,d,p:pm(m)});const saved=persist(),when=new Date(data[data.length-1].t),pp=pm(m);autoSync();
+ $("reset").onclick();const g=$("msg");g.className=saved?"msg ok":"msg err";g.textContent=saved?"✔ Prise enregistrée le "+fds(when)+" à "+pad(when.getHours())+":"+pad(when.getMinutes())+" — "+(m.length>1?"moyenne de "+m.length+" mesures ":"mesure ")+s+"/"+d+(pp!==null?", pouls "+pp:"")+". Elle figure dans l’onglet Historique.":"⚠ Prise gardée en mémoire mais impossible de la sauvegarder sur cet appareil : faites un export CSV sans fermer la page.";g.scrollIntoView({block:"center"});
+};
+function show(n){tab=n;document.querySelectorAll(".v").forEach(e=>e.classList.toggle("hid",e.id!=="v-"+n));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===n));
+ if(n==="histo")rHisto();if(n==="recap")rRecap();if(n==="graph")rGraph()}
+const IC={mesure:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',histo:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',recap:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',graph:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',export:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>'};
+[["mesure","Mesure"],["histo","Historique"],["recap","Récap"],["graph","Courbe"],["export","Export"]].forEach(([k,l])=>{const b=document.createElement("button");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'+l;b.dataset.t=k;b.onclick=()=>{show(k);window.scrollTo(0,0)};$("nav").appendChild(b)});
+const sorted=()=>[...data].sort((a,b)=>new Date(a.t)-new Date(b.t));
+function rClr(){const c=$("clr");c.innerHTML="";c.style.display=data.length?"":"none";if(!data.length)return;
+ const b=document.createElement("button");b.className="big sec";b.style.marginTop="0";b.textContent="🗑 Vider l’historique";
+ b.onclick=()=>{c.innerHTML="<p><b>Supprimer définitivement les "+data.length+" prise(s) enregistrée(s) ?</b><br><span class=small>Pensez à faire un export CSV avant (onglet Export). Cette action est irréversible.</span></p>";
+  const y=document.createElement("button");y.className="big";y.style.marginTop="0";y.textContent="Oui, tout supprimer";y.onclick=()=>{dels.push(...data.map(e=>e.t));data=[];persist();rHisto();autoSync()};
+  const n=document.createElement("button");n.className="big sec";n.textContent="Annuler";n.onclick=rClr;c.append(y,n)};
+ c.appendChild(b)}
+function rHisto(){
+ rClr();
+ const a=sorted().reverse();
+ if(!a.length){$("histo").textContent="Aucune mesure enregistrée.";return}
+ $("histo").innerHTML="<table><tr><th>Date</th><th>M1</th><th>M2</th><th>M3</th><th>Moy.</th><th class=noprint></th></tr>"+a.map(e=>{const d=new Date(e.t),c=cls(e.s,e.d);
+  return `<tr><td>${fds(d)}<br><span class=small>${pad(d.getHours())}:${pad(d.getMinutes())}</span></td>${[0,1,2].map(i=>cell(e.m[i])).join("")}<td style="color:${col(c[0])};font-weight:700">${e.s}/${e.d}`+(Number.isFinite(e.p)?"<br><span class=small>♥ "+e.p+"</span>":"")+`</td><td class=noprint><button class=del data-id="${e.t}" title="Supprimer">🗑</button></td></tr><tr><td colspan=6 class=small style="text-align:left">${c[1]}${Number.isFinite(e.p)?"<br>♥ "+pcls(e.p)[1]:""}</td></tr>`}).join("")+"</table>";
+ $("histo").querySelectorAll(".del").forEach(b=>b.onclick=()=>{
+  if(b.dataset.arm){data=data.filter(e=>e.t!==b.dataset.id);dels.push(b.dataset.id);persist();rHisto();autoSync()}
+  else{b.dataset.arm=1;b.textContent="Confirmer ?"}});
+}
+function wk(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear();return y+"-S"+pad(Math.ceil(((t-new Date(Date.UTC(y,0,1)))/864e5+1)/7))}
+const keyf={jour:d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),semaine:wk,mois:d=>d.getFullYear()+"-"+pad(d.getMonth()+1),année:d=>""+d.getFullYear()};
+function rRecap(){
+ $("seg").innerHTML="";
+ Object.keys(keyf).forEach(p=>{const b=document.createElement("button");b.textContent=p[0].toUpperCase()+p.slice(1);b.className=p===per?"on":"";b.onclick=()=>{per=p;rRecap()};$("seg").appendChild(b)});
+ const g={};sorted().forEach(e=>{const k=keyf[per](new Date(e.t));(g[k]=g[k]||[]).push(e)});
+ const ks=Object.keys(g).sort().reverse();
+ if(!ks.length){$("recap").textContent="Aucune mesure enregistrée.";return}
+ const mean=(a,f)=>Math.round(a.reduce((x,e)=>x+f(e),0)/a.length);
+ $("recap").innerHTML="<table><tr><th>Période</th><th>Prises</th><th>Moyenne</th><th>Min</th><th>Max</th><th>Pouls</th></tr>"+ks.map(k=>{const a=g[k],s=mean(a,e=>e.s),d=mean(a,e=>e.d),c=cls(s,d);
+  return `<tr><td>${k}</td><td>${a.length}</td><td style="color:${col(c[0])};font-weight:700">${s}/${d}</td><td>${Math.min(...a.map(e=>e.s))}/${Math.min(...a.map(e=>e.d))}</td><td>${Math.max(...a.map(e=>e.s))}/${Math.max(...a.map(e=>e.d))}</td><td>${(()=>{const p=a.filter(e=>Number.isFinite(e.p));return p.length?mean(p,e=>e.p):"–"})()}</td></tr>`}).join("")+"</table>";
+}
+let gt="courbe",gp="30",demo=false;
+function demoData(){let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,o=[],now=Date.now();
+ for(let k=400;k>=0;k--){const n=(k%5===0&&k>0)?2:1;for(let j=0;j<n;j++){const t=new Date(now-k*864e5);t.setHours(j?20:8,Math.floor(rnd()*60));
+  const tr=Math.sin(k/40)*8+k/40,s=Math.round(132+tr+(rnd()-.5)*16),d=Math.round(82+tr/2+(rnd()-.5)*10),p=Math.round(70+(rnd()-.5)*14);o.push({t:t.toISOString(),m:[[s,d,p]],s,d,p})}}
+ return o.sort((a,b)=>new Date(a.t)-new Date(b.t))}
+function rGraph(){
+ const sel=$("gsel");sel.innerHTML="";
+ [["courbe","Courbe"],["histo","Histogramme"],["plage","Plage"],["aire","Aire"]].forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;b.className=k===gt?"on":"";b.onclick=()=>{gt=k;rGraph()};sel.appendChild(b)});
+ const bar=gt==="histo"||gt==="plage",pr=$("gper");pr.innerHTML="";
+ [["7","7 jours"],["30","30 jours"],["90","3 mois"],["365","1 an"],["0","Tout"]].forEach(([k,l])=>{const q=document.createElement("button");q.textContent=l;q.className=k===gp?"on":"";q.onclick=()=>{gp=k;rGraph()};pr.appendChild(q)});
+ const dm=$("gdemo");dm.innerHTML="";const bt=document.createElement("button");bt.style.cssText="width:100%;padding:10px;border-radius:12px;font-size:14px;font-weight:600;background:transparent;color:var(--tx);border:1.5px "+(demo?"solid var(--pr)":"dashed var(--bd)");bt.textContent=demo?"✔ Démo active — appuyer pour revenir à mes mesures":"Voir une démonstration avec des données fictives";bt.onclick=()=>{demo=!demo;rGraph()};dm.appendChild(bt);
+ let a=demo?demoData():sorted();if(gp!=="0"){const lim=Date.now()-gp*864e5;a=a.filter(e=>new Date(e.t)>=lim)}
+ let unit="";const mx=bar?40:120;
+ const grp=(f,u)=>{const g={},mean=(l,k)=>Math.round(l.reduce((x,e)=>x+e[k],0)/l.length);a.forEach(e=>{const k=f(new Date(e.t));(g[k]=g[k]||[]).push(e)});a=Object.keys(g).sort().map(k=>{const l=g[k],p=l.filter(e=>Number.isFinite(e.p));return{t:l[0].t,s:mean(l,"s"),d:mean(l,"d"),p:p.length?mean(p,"p"):null}});unit=u};
+ if(a.length>mx)grp(keyf.jour,"jour");if(a.length>mx)grp(keyf.semaine,"semaine");if(a.length>mx)grp(keyf.mois,"mois");
+ if(a.length<2){$("graph").textContent="Il faut au moins 2 prises sur cette période pour tracer un graphique.";return}
+ const W=700,H=340,L=56,R=14,T=16,B=40,pv=a.filter(e=>Number.isFinite(e.p));
+ const lo=gt==="histo"?0:Math.min(50,Math.min(...a.map(e=>e.d))-10,...pv.map(e=>e.p-10)),hi=Math.max(160,Math.max(...a.map(e=>e.s))+10);
+ const y=v=>T+(hi-v)*(H-T-B)/(hi-lo),bw=(W-L-R)/a.length;
+ const x=i=>bar?L+bw*(i+.5):L+i*(W-L-R)/(a.length-1);
+ const tip=e=>fds(new Date(e.t))+" : "+e.s+"/"+e.d+(Number.isFinite(e.p)?" · pouls "+e.p:"");
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de la tension">`;
+ for(let v=Math.ceil(lo/20)*20;v<=hi;v+=20)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-8}" y="${y(v)+7}" text-anchor="end" font-size="20" fill="var(--mut)">${v}</text>`;
+ if(gt==="histo"){
+  const n=pv.length?3:2,w=bw*.8/n;
+  a.forEach((e,i)=>{[["s","var(--ac)"],["d","var(--ac2)"],["p","var(--ok)"]].slice(0,n).forEach(([k,c],q)=>{const v=e[k];if(!Number.isFinite(v))return;const X=L+bw*i+bw*.1+q*w;s+=`<rect x="${X}" y="${y(v)}" width="${w}" height="${y(lo)-y(v)}" rx="2" fill="${c}"><title>${tip(e)}</title></rect>`})});
+ }
+ s+=`<line x1="${L}" x2="${W-R}" y1="${y(140)}" y2="${y(140)}" stroke="var(--bad)" stroke-dasharray="5 4"/><line x1="${L}" x2="${W-R}" y1="${y(90)}" y2="${y(90)}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ if(gt==="plage"){
+  const w=Math.min(bw*.55,34);
+  a.forEach((e,i)=>{s+=`<rect x="${x(i)-w/2}" y="${y(e.s)}" width="${w}" height="${Math.max(y(e.d)-y(e.s),4)}" rx="${w/2}" fill="${col(cls(e.s,e.d)[0])}"><title>${tip(e)}</title></rect>`});
+ }
+ if(gt==="courbe"||gt==="aire"){
+  [["s","var(--ac)"],["d","var(--ac2)"]].forEach(([k,c])=>{const pts=a.map((e,i)=>x(i)+","+y(e[k])).join(" ");
+   if(gt==="aire")s+=`<polygon fill="${c}" fill-opacity=".16" points="${x(0)},${y(lo)} ${pts} ${x(a.length-1)},${y(lo)}"/>`;
+   s+=`<polyline fill="none" stroke="${c}" stroke-width="4" points="${pts}"/>`+a.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e[k])}" r="5" fill="${c}"><title>${tip(e)}</title></circle>`).join("")});
+  if(pv.length>1)s+=`<polyline fill="none" stroke="var(--ok)" stroke-width="3.5" stroke-dasharray="3 5" points="${a.map((e,i)=>Number.isFinite(e.p)?x(i)+","+y(e.p):"").filter(Boolean).join(" ")}"/>`;
+ }
+ s+=`<text x="${L}" y="${H-10}" font-size="20" fill="var(--mut)">${fds(new Date(a[0].t))}</text><text x="${W-R}" y="${H-10}" text-anchor="end" font-size="20" fill="var(--mut)">${fds(new Date(a[a.length-1].t))}</text></svg>`;
+ const lg=gt==="plage"?`Chaque barre va de la diastolique (bas) à la systolique (haut) ; sa couleur indique le niveau de la prise : <b style="color:var(--ok)">vert</b> normal, <b style="color:var(--wn)">orange</b> à surveiller, <b style="color:var(--bad)">rouge</b> élevé ou très bas. `:`<b style="color:var(--ac)">●</b> Systolique &nbsp; <b style="color:var(--ac2)">●</b> Diastolique &nbsp; <b style="color:var(--ok)">●</b> Pouls &nbsp;`;
+ $("graph").innerHTML=s+`<p class="small">${demo?'<b style="color:var(--wn)">DONNÉES FICTIVES (démonstration), vos vraies mesures ne sont pas touchées.</b> ':""}${lg}– – seuils 140 et 90 mmHg. ${unit?"Moyenne par "+unit+" ("+a.length+" "+(unit==="mois"?"mois":unit+"s")+").":"Moyenne de chaque prise ("+a.length+" prises)."}</p>`;
+}
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+function buildCsv(){const a=sorted();if(!a.length)return "";let c="Date;Heure;Sys1;Dia1;Pouls1;Sys2;Dia2;Pouls2;Sys3;Dia3;Pouls3;Nb mesures;Sys moyenne;Dia moyenne;Pouls moyen;Commentaire;Commentaire pouls\n";
+ a.forEach(e=>{const d=new Date(e.t);c+=[fds(d),pad(d.getHours())+":"+pad(d.getMinutes()),...[0,1,2].flatMap(i=>{const x=e.m[i];return x?[x[0],x[1],Number.isFinite(x[2])?x[2]:""]:["","",""]}),e.m.length,e.s,e.d,Number.isFinite(e.p)?e.p:"",q(cls(e.s,e.d)[1]),Number.isFinite(e.p)?q(pcls(e.p)[1]):""].join(";")+"\n"});return c}
+async function saveFile(name,blob){
+ try{if(window.claude&&claude.use){const dl=await claude.use("downloads");if(dl){await dl.save({filename:name,data:blob});return}}}catch(e){}
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+const m2=(t,c)=>{const e=$("msg2");e.className="msg "+(c||"");e.textContent=t};
+$("csv").onclick=async()=>{const c=buildCsv();if(!c){m2("Aucune mesure à exporter.");return}
+ try{await saveFile("tension.csv",new Blob(["\ufeff"+c],{type:"text/csv"}));m2("✔ Fichier tension.csv généré.","ok")}catch(e){m2("Export impossible : "+e.message,"err")}};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(["a"],"a.csv",{type:"text/csv"})]}))$("share").classList.remove("hid")}catch(e){}
+$("share").onclick=async()=>{const c=buildCsv();if(!c){m2("Aucune mesure à exporter.");return}
+ try{await navigator.share({files:[new File(["\ufeff"+c],"tension.csv",{type:"text/csv"})],title:"Mes mesures de tension"})}catch(e){if(e.name!=="AbortError")m2("Partage impossible : "+e.message,"err")}};
+function printReport(){demo=false;rHisto();rRecap();rGraph();$("rh").textContent="Rapport de tension artérielle — édité le "+fds(new Date())+" ("+data.length+" prises)";document.body.classList.add("rep");const done=()=>{document.body.classList.remove("rep");removeEventListener("afterprint",done)};addEventListener("afterprint",done);window.print()}
+$("pdf").onclick=printReport;
+/* ---- Synchronisation Google Drive (dossier caché de l'application) ---- */
+const GC="tension.gcid";let gtok=null,gexp=0;
+try{$("gcid").value=localStorage.getItem(GC)||""}catch(e){}
+const gm=(t,c)=>{const e=$("gmsg");e.className="msg "+(c||"");e.textContent=t};
+function gLoad(){return new Promise((ok,ko)=>{if(window.google&&google.accounts)return ok();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=()=>ko(new Error("Google inaccessible (connexion ?)"));document.head.appendChild(s)})}
+async function gAuth(inter){const cid=$("gcid").value.trim();if(!cid)throw new Error("saisissez d’abord l’identifiant client Google");try{localStorage.setItem(GC,cid)}catch(e){}
+ if(gtok&&Date.now()<gexp)return;if(!inter)throw new Error("session expirée");await gLoad();
+ await new Promise((ok,ko)=>{google.accounts.oauth2.initTokenClient({client_id:cid,scope:"https://www.googleapis.com/auth/drive.appdata",callback:x=>{if(x.access_token){gtok=x.access_token;gexp=Date.now()+(x.expires_in-60)*1000;ok()}else ko(new Error(x.error_description||x.error||"connexion refusée"))},error_callback:x=>ko(new Error(x.type==="popup_closed"?"fenêtre fermée":x.type||"erreur Google"))}).requestAccessToken({prompt:""})})}
+async function gf(u,o){const r=await fetch(u,{...o,headers:{Authorization:"Bearer "+gtok,...(o&&o.headers)}});if(!r.ok)throw new Error("Google Drive "+r.status);return r}
+function merge(rm){const del=new Set([...dels,...((rm&&rm.del)||[])]),mp=new Map();[...data,...((rm&&rm.data)||[])].forEach(e=>{if(e&&e.t&&!del.has(e.t))mp.set(e.t,e)});data=[...mp.values()].sort((a,b)=>new Date(a.t)-new Date(b.t));dels=[...del];persist()}
+async function gSync(inter){await gAuth(inter);
+ const l=await(await gf("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q="+encodeURIComponent("name='tension.json'"))).json();
+ let id=l.files&&l.files[0]&&l.files[0].id;
+ if(id)merge(await(await gf("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media")).json().catch(()=>null));
+ if(!id){const c=await(await gf("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"tension.json",parents:["appDataFolder"]})})).json();id=c.id}
+ await gf("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({v:1,data,del:dels})})}
+$("gsync").onclick=async()=>{gm("Synchronisation en cours…");try{await gSync(true);const n=new Date();gm("✔ Synchronisé le "+fds(n)+" à "+pad(n.getHours())+":"+pad(n.getMinutes())+" ("+data.length+" prises).","ok");show(tab)}catch(e){gm("Échec : "+e.message,"err")}};
+function autoSync(){if(gtok&&Date.now()<gexp)gSync(false).then(()=>gm("✔ Synchronisé automatiquement.","ok")).catch(()=>{})}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+function placeNav(){const t=innerHeight>screen.height+10;$("nav").classList.toggle("top",t);document.querySelector("main").style.paddingBottom=t?"40px":"110px"}
+placeNav();addEventListener("resize",placeNav);
+show("mesure");
+</script></body></html>
